@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <a routerLink="/dashboard" class="navbar-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-name">Alertify</span>
+  </a>
+
+  <div class="navbar-actions">
+    <span class="user-greeting">
+      Olá, <strong>{{ authService.userName() }}</strong>
+    </span>
+    <button mat-icon-button class="logout-btn" (click)="authService.logout()" title="Sair">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</nav>

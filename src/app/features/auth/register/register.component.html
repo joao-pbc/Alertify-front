@@ -1,0 +1,112 @@
+<div class="auth-page">
+  <div class="auth-card auth-card--wide">
+    <div class="auth-header">
+      <div class="auth-logo">◈</div>
+      <h1 class="auth-title">Criar conta</h1>
+      <p class="auth-subtitle">Comece a monitorar seus ativos agora</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="name">Nome completo</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          class="form-input"
+          [class.input-error]="name?.invalid && name?.touched"
+          placeholder="Seu nome"
+          autocomplete="name"
+        />
+        @if (name?.touched && name?.hasError('required')) {
+          <span class="field-error">Nome é obrigatório</span>
+        }
+        @if (name?.touched && name?.hasError('minlength')) {
+          <span class="field-error">Mínimo de 2 caracteres</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          class="form-input"
+          [class.input-error]="email?.invalid && email?.touched"
+          placeholder="seu@email.com"
+          autocomplete="email"
+        />
+        @if (email?.touched && email?.hasError('required')) {
+          <span class="field-error">E-mail é obrigatório</span>
+        }
+        @if (email?.touched && email?.hasError('email')) {
+          <span class="field-error">E-mail inválido</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Senha</label>
+        <div class="input-wrapper">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            class="form-input"
+            [class.input-error]="password?.invalid && password?.touched"
+            placeholder="Mínimo 6 caracteres"
+            autocomplete="new-password"
+          />
+          <button type="button" class="toggle-password" (click)="showPassword = !showPassword">
+            {{ showPassword ? '🙈' : '👁' }}
+          </button>
+        </div>
+        @if (password?.touched && password?.hasError('required')) {
+          <span class="field-error">Senha é obrigatória</span>
+        }
+        @if (password?.touched && password?.hasError('minlength')) {
+          <span class="field-error">Mínimo de 6 caracteres</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="telegramChatId">
+          Telegram Chat ID
+          <span class="label-optional">(opcional)</span>
+        </label>
+        <input
+          id="telegramChatId"
+          type="text"
+          formControlName="telegramChatId"
+          class="form-input"
+          placeholder="Ex: 123456789"
+        />
+        <p class="form-hint">
+          💬 Para obter seu Chat ID, envie uma mensagem para
+          <a href="https://t.me/userinfobot" target="_blank" class="hint-link">&#64;userinfobot</a>
+          no Telegram.
+        </p>
+      </div>
+
+      @if (errorMessage) {
+        <div class="alert-error">
+          <span class="alert-icon">⚠</span>
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        @if (loading) {
+          <span class="btn-spinner"></span>
+        } @else {
+          Criar conta
+        }
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Já tem conta?
+      <a routerLink="/login" class="auth-link">Entrar</a>
+    </p>
+  </div>
+</div>

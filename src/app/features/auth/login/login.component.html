@@ -1,0 +1,74 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">◈</div>
+      <h1 class="auth-title">Alertify</h1>
+      <p class="auth-subtitle">Monitore. Seja alertado. Lucre.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          class="form-input"
+          [class.input-error]="email?.invalid && email?.touched"
+          placeholder="seu@email.com"
+          autocomplete="email"
+        />
+        @if (email?.touched && email?.hasError('required')) {
+          <span class="field-error">E-mail é obrigatório</span>
+        }
+        @if (email?.touched && email?.hasError('email')) {
+          <span class="field-error">E-mail inválido</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Senha</label>
+        <div class="input-wrapper">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            class="form-input"
+            [class.input-error]="password?.invalid && password?.touched"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+          <button type="button" class="toggle-password" (click)="showPassword = !showPassword">
+            {{ showPassword ? '🙈' : '👁' }}
+          </button>
+        </div>
+        @if (password?.touched && password?.hasError('required')) {
+          <span class="field-error">Senha é obrigatória</span>
+        }
+        @if (password?.touched && password?.hasError('minlength')) {
+          <span class="field-error">Mínimo de 6 caracteres</span>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <div class="alert-error">
+          <span class="alert-icon">⚠</span>
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        @if (loading) {
+          <span class="btn-spinner"></span>
+        } @else {
+          Entrar
+        }
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Não tem conta?
+      <a routerLink="/register" class="auth-link">Cadastre-se</a>
+    </p>
+  </div>
+</div>

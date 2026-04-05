@@ -1,0 +1,26 @@
+<div class="dashboard-layout">
+  <app-navbar></app-navbar>
+
+  <main class="dashboard-main">
+    <div class="dashboard-container">
+      <!-- Welcome banner -->
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <h1 class="welcome-title">
+            Bom dia, <span class="welcome-name">{{ authService.userName() }}</span> ◈
+          </h1>
+          <p class="welcome-subtitle">
+            Seus ativos estão sendo monitorados em tempo real.
+          </p>
+        </div>
+        <div class="welcome-badge">
+          <span class="live-dot"></span>
+          <span class="live-label">Live</span>
+        </div>
+      </div>
+
+      <!-- Watchlist section -->
+      <app-watchlist></app-watchlist>
+    </div>
+  </main>
+</div>

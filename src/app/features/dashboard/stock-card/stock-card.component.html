@@ -1,0 +1,54 @@
+<div class="stock-card" [class.stock-card--inactive]="!stock.active">
+
+  <!-- Delete confirm overlay -->
+  @if (showConfirm) {
+    <div class="confirm-overlay">
+      <p class="confirm-text">Remover <strong>{{ stock.ticker }}</strong>?</p>
+      <div class="confirm-actions">
+        <button class="btn-confirm-yes" (click)="onDelete()">Remover</button>
+        <button class="btn-confirm-no" (click)="cancelDelete()">Cancelar</button>
+      </div>
+    </div>
+  }
+
+  <div class="stock-card-body">
+    <div class="stock-identity">
+      <span class="stock-ticker">{{ stock.ticker }}</span>
+      <span class="stock-exchange">{{ stock.exchange }}</span>
+    </div>
+    <p class="stock-name">{{ stock.name }}</p>
+    <p class="stock-date">Adicionado {{ stock.createdAt | relativeTime }}</p>
+  </div>
+
+  <div class="stock-card-footer">
+    <!-- Active/Inactive toggle chip -->
+    <button
+      class="status-chip"
+      [class.status-chip--active]="stock.active"
+      [class.status-chip--loading]="togglingId === stock.id"
+      (click)="onToggle()"
+      [disabled]="togglingId === stock.id"
+    >
+      @if (togglingId === stock.id) {
+        <span class="chip-spinner"></span>
+      } @else {
+        <span class="chip-dot"></span>
+        {{ stock.active ? 'Ativo' : 'Pausado' }}
+      }
+    </button>
+
+    <!-- Delete button -->
+    <button
+      class="btn-delete"
+      (click)="confirmDelete()"
+      [disabled]="deletingId === stock.id"
+      title="Remover ativo"
+    >
+      @if (deletingId === stock.id) {
+        <span class="btn-spinner-sm"></span>
+      } @else {
+        ✕
+      }
+    </button>
+  </div>
+</div>

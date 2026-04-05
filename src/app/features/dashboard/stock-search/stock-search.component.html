@@ -1,0 +1,49 @@
+<div class="search-section">
+  <div class="search-bar-wrapper">
+    <span class="search-icon">⌕</span>
+    <input
+      type="text"
+      [formControl]="searchControl"
+      class="search-input"
+      placeholder="Buscar ticker (ex: PETR4, AAPL...)"
+      autocomplete="off"
+    />
+    @if (searchControl.value) {
+      <button class="search-clear" (click)="clearSearch()">✕</button>
+    }
+    @if (searching) {
+      <span class="search-spinner"></span>
+    }
+  </div>
+
+  @if (results.length > 0) {
+    <ul class="search-results">
+      @for (ticker of results; track ticker.ticker) {
+        <li class="search-result-item">
+          <div class="result-info">
+            <span class="result-ticker">{{ ticker.ticker }}</span>
+            <span class="result-exchange">{{ ticker.exchange }}</span>
+            <span class="result-name">{{ ticker.name }}</span>
+          </div>
+          <button
+            class="btn-add"
+            (click)="addStock(ticker)"
+            [disabled]="addingTicker === ticker.ticker"
+          >
+            @if (addingTicker === ticker.ticker) {
+              <span class="btn-spinner-sm"></span>
+            } @else {
+              + Adicionar
+            }
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (noResults) {
+    <div class="search-empty">
+      <span>Nenhum ticker encontrado para "{{ searchControl.value }}"</span>
+    </div>
+  }
+</div>

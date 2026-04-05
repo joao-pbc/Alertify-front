@@ -1,0 +1,56 @@
+<section class="watchlist-section">
+  <!-- Search -->
+  <app-stock-search (stockAdded)="onStockAdded()"></app-stock-search>
+
+  <!-- Header -->
+  <div class="watchlist-header">
+    <h2 class="watchlist-title">Minha Watchlist</h2>
+    @if (stocks.length > 0) {
+      <div class="watchlist-stats">
+        <span class="stat-badge">{{ stocks.length }} ativo{{ stocks.length !== 1 ? 's' : '' }}</span>
+        <span class="stat-badge stat-badge--active">{{ activeCount }} monitorando</span>
+      </div>
+    }
+  </div>
+
+  <!-- Loading -->
+  @if (loading) {
+    <div class="watchlist-loading">
+      <app-loading-spinner></app-loading-spinner>
+      <p class="loading-text">Carregando sua watchlist...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (!loading && error) {
+    <div class="watchlist-error">
+      <span class="error-icon">⚠</span>
+      <p>{{ error }}</p>
+      <button class="btn-retry" (click)="loadWatchlist()">Tentar novamente</button>
+    </div>
+  }
+
+  <!-- Empty state -->
+  @if (!loading && !error && stocks.length === 0) {
+    <div class="watchlist-empty">
+      <div class="empty-icon">📈</div>
+      <h3 class="empty-title">Nenhum ativo monitorado</h3>
+      <p class="empty-subtitle">
+        Use a busca acima para adicionar ações, FIIs e outros ativos à sua watchlist.
+      </p>
+    </div>
+  }
+
+  <!-- Grid of stock cards -->
+  @if (!loading && !error && stocks.length > 0) {
+    <div class="stocks-grid">
+      @for (stock of stocks; track stock.id) {
+        <app-stock-card
+          [stock]="stock"
+          (removed)="onStockRemoved($event)"
+          (toggled)="onStockToggled($event)"
+        ></app-stock-card>
+      }
+    </div>
+  }
+</section>
